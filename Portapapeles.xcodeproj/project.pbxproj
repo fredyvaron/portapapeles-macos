@@ -6,33 +6,61 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3A911526306343040008E131 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A91151C306343040008E131 /* Assets.xcassets */; };
+		3A91152F306343240008E131 /* ClipboardHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A91151D306343040008E131 /* ClipboardHistoryView.swift */; };
+		3A9115303063432E0008E131 /* ClipboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A91151E306343040008E131 /* ClipboardMonitor.swift */; };
+		3A911531306343350008E131 /* ClipboardPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A91151F306343040008E131 /* ClipboardPanelController.swift */; };
+		3A9115323063433D0008E131 /* ClipboardRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A911520306343040008E131 /* ClipboardRecord.swift */; };
+		3A9115343063434F0008E131 /* KeyboardShortcutNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A911522306343040008E131 /* KeyboardShortcutNames.swift */; };
+		3A911535306343560008E131 /* PortapapelesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A911523306343040008E131 /* PortapapelesApp.swift */; };
+		3A9115363063435E0008E131 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A911524306343040008E131 /* SettingsView.swift */; };
+		3AB5B1B7306098F5000D7014 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 3AB5B1B6306098F5000D7014 /* KeyboardShortcuts */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		3A91151C306343040008E131 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3A91151D306343040008E131 /* ClipboardHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardHistoryView.swift; sourceTree = "<group>"; };
+		3A91151E306343040008E131 /* ClipboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardMonitor.swift; sourceTree = "<group>"; };
+		3A91151F306343040008E131 /* ClipboardPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardPanelController.swift; sourceTree = "<group>"; };
+		3A911520306343040008E131 /* ClipboardRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardRecord.swift; sourceTree = "<group>"; };
+		3A911522306343040008E131 /* KeyboardShortcutNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcutNames.swift; sourceTree = "<group>"; };
+		3A911523306343040008E131 /* PortapapelesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortapapelesApp.swift; sourceTree = "<group>"; };
+		3A911524306343040008E131 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3AAABECF3060882300D72B05 /* Portapapeles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Portapapeles.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		3AAABED13060882300D72B05 /* Portapapeles */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Portapapeles;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		3AAABECC3060882300D72B05 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3AB5B1B7306098F5000D7014 /* KeyboardShortcuts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		3A911525306343040008E131 /* Portapapeles */ = {
+			isa = PBXGroup;
+			children = (
+				3A91151C306343040008E131 /* Assets.xcassets */,
+				3A91151D306343040008E131 /* ClipboardHistoryView.swift */,
+				3A91151E306343040008E131 /* ClipboardMonitor.swift */,
+				3A91151F306343040008E131 /* ClipboardPanelController.swift */,
+				3A911520306343040008E131 /* ClipboardRecord.swift */,
+				3A911522306343040008E131 /* KeyboardShortcutNames.swift */,
+				3A911523306343040008E131 /* PortapapelesApp.swift */,
+				3A911524306343040008E131 /* SettingsView.swift */,
+			);
+			path = Portapapeles;
+			sourceTree = "<group>";
+		};
 		3AAABEC63060882200D72B05 = {
 			isa = PBXGroup;
 			children = (
-				3AAABED13060882300D72B05 /* Portapapeles */,
+				3A911525306343040008E131 /* Portapapeles */,
 				3AAABED03060882300D72B05 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,11 +88,9 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				3AAABED13060882300D72B05 /* Portapapeles */,
-			);
 			name = Portapapeles;
 			packageProductDependencies = (
+				3AB5B1B6306098F5000D7014 /* KeyboardShortcuts */,
 			);
 			productName = Portapapeles;
 			productReference = 3AAABECF3060882300D72B05 /* Portapapeles.app */;
@@ -94,6 +120,9 @@
 			);
 			mainGroup = 3AAABEC63060882200D72B05;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3AB5B1B5306098F5000D7014 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3AAABED03060882300D72B05 /* Products */;
 			projectDirPath = "";
@@ -109,6 +138,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3A911526306343040008E131 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +149,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3A9115303063432E0008E131 /* ClipboardMonitor.swift in Sources */,
+				3A9115363063435E0008E131 /* SettingsView.swift in Sources */,
+				3A911535306343560008E131 /* PortapapelesApp.swift in Sources */,
+				3A91152F306343240008E131 /* ClipboardHistoryView.swift in Sources */,
+				3A911531306343350008E131 /* ClipboardPanelController.swift in Sources */,
+				3A9115323063433D0008E131 /* ClipboardRecord.swift in Sources */,
+				3A9115343063434F0008E131 /* KeyboardShortcutNames.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,13 +285,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -278,13 +318,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -325,6 +368,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3AB5B1B5306098F5000D7014 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3AB5B1B6306098F5000D7014 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3AB5B1B5306098F5000D7014 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3AAABEC73060882200D72B05 /* Project object */;
 }
