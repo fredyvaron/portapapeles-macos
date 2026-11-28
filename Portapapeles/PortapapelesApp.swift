@@ -96,17 +96,19 @@ struct PortapapelesApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra(
-            "Portapapeles",
-            systemImage: "clipboard"
-        ) {
-            ClipboardHistoryView()
-                .environmentObject(
-                    clipboardMonitor
-                )
-                .environmentObject(
-                    panelController
-                )
+        MenuBarExtra {
+            ClipboardHistoryView(
+                onOpenSettings: {
+                    panelController.openSettings()
+                }
+            )
+            .environmentObject(clipboardMonitor)
+            .environmentObject(panelController)
+        } label: {
+            Label(
+                clipboardMonitor.isPaused ? "Portapapeles (Pausado)" : "Portapapeles",
+                systemImage: clipboardMonitor.isPaused ? "pause.circle" : "clipboard"
+            )
         }
         .menuBarExtraStyle(.window)
         .modelContainer(modelContainer)

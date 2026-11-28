@@ -18,8 +18,14 @@ final class ClipboardMonitor: ObservableObject {
 
     @Published var isPaused: Bool = false
 
-    private let maximumRecords = 200
+    static let maximumRecordsKey = "maximumRecords"
+    static let defaultMaximumRecords = 200
     private let maximumImageSize = 20 * 1024 * 1024
+
+    private var maximumRecords: Int {
+        let configured = UserDefaults.standard.integer(forKey: Self.maximumRecordsKey)
+        return configured > 0 ? configured : Self.defaultMaximumRecords
+    }
 
     /// Tipos estándar de macOS utilizados por gestores de contraseñas (1Password, Bitwarden, Keychain, etc.)
     /// para indicar que el contenido copiado es una contraseña o credencial confidencial.
@@ -237,28 +243,25 @@ final class ClipboardMonitor: ObservableObject {
         )
     }
 
-    // MARK: - Guardar texto
+    // MARK: - Guardar texto (con deduplicación)
 
     private func saveTextIfNeeded(_ text: String) {
         guard let modelContext else {
             return
         }
 
-        var descriptor = FetchDescriptor<ClipboardRecord>(
+        let descriptor = FetchDescriptor<ClipboardRecord>(
+            predicate: #Predicate { record in
+                record.contentType == "text" && record.text == text
+            },
             sortBy: [
-                SortDescriptor(
-                    \ClipboardRecord.createdAt,
-                    order: .reverse
-                )
+                SortDescriptor(\ClipboardRecord.createdAt, order: .reverse)
             ]
         )
 
-        descriptor.fetchLimit = 1
-
-        if let records = try? modelContext.fetch(descriptor),
-           let latestRecord = records.first,
-           latestRecord.contentType == "text",
-           latestRecord.text == text {
+        if let existing = try? modelContext.fetch(descriptor).first {
+            existing.createdAt = Date()
+            saveChanges()
             return
         }
 
@@ -271,7 +274,7 @@ final class ClipboardMonitor: ObservableObject {
         saveChanges()
     }
 
-    // MARK: - Guardar imagen
+    // MARK: - Guardar imagen (con deduplicación reciente)
 
     private func saveImageIfNeeded(_ data: Data) {
         guard let modelContext else {
@@ -279,20 +282,20 @@ final class ClipboardMonitor: ObservableObject {
         }
 
         var descriptor = FetchDescriptor<ClipboardRecord>(
+            predicate: #Predicate { record in
+                record.contentType == "image"
+            },
             sortBy: [
-                SortDescriptor(
-                    \ClipboardRecord.createdAt,
-                    order: .reverse
-                )
+                SortDescriptor(\ClipboardRecord.createdAt, order: .reverse)
             ]
         )
 
-        descriptor.fetchLimit = 1
+        descriptor.fetchLimit = 20
 
-        if let records = try? modelContext.fetch(descriptor),
-           let latestRecord = records.first,
-           latestRecord.contentType == "image",
-           latestRecord.imageData == data {
+        if let recentImages = try? modelContext.fetch(descriptor),
+           let existing = recentImages.first(where: { $0.imageData == data }) {
+            existing.createdAt = Date()
+            saveChanges()
             return
         }
 
@@ -327,21 +330,23 @@ final class ClipboardMonitor: ObservableObject {
             return
         }
 
+        let limit = maximumRecords
+
         let descriptor = FetchDescriptor<ClipboardRecord>(
+            predicate: #Predicate { record in
+                !record.isPinned
+            },
             sortBy: [
-                SortDescriptor(
-                    \ClipboardRecord.createdAt,
-                    order: .reverse
-                )
+                SortDescriptor(\ClipboardRecord.createdAt, order: .reverse)
             ]
         )
 
-        guard let records = try? modelContext.fetch(descriptor),
-              records.count > maximumRecords else {
+        guard let unpinnedRecords = try? modelContext.fetch(descriptor),
+              unpinnedRecords.count > limit else {
             return
         }
 
-        for record in records.dropFirst(maximumRecords) {
+        for record in unpinnedRecords.dropFirst(limit) {
             modelContext.delete(record)
         }
     }
