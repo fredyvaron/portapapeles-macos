@@ -28,26 +28,75 @@ El proyecto fue desarrollado bajo una arquitectura modular en Swift, aprovechand
 
 ---
 
-## Requisitos de Ejecución
+## Requisitos
 
 - macOS 14.0 (Sonoma) o superior.
-- Xcode 15.0 o superior.
-- **Permisos del sistema:** La función de pegado automático requiere otorgar permisos de **Accesibilidad** a la aplicación en *Configuración del Sistema > Privacidad y seguridad > Accesibilidad* (con acceso directo desde Ajustes de la app).
+- Xcode 15.0 o superior (si vas a compilar desde el código fuente).
 
 ---
 
-## Instalación y Compilación
+## Cómo instalarla y probarla en tu Mac
 
-1. Clona este repositorio:
+### Opción 1: Instalar directamente en `/Applications` desde la terminal (Recomendada)
+
+Si tienes Xcode instalado, puedes compilar la versión **Release** e instalarla en tu carpeta de Aplicaciones con estos comandos:
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/fredyvaron/portapapeles-macos.git
+cd portapapeles-macos
+
+# 2. Compilar la versión Release en una carpeta temporal
+xcodebuild -project Portapapeles.xcodeproj \
+  -scheme Portapapeles \
+  -configuration Release \
+  -derivedDataPath ./build \
+  build
+
+# 3. Copiar la app a /Applications y limpiarla del directorio temporal
+cp -R ./build/Build/Products/Release/Portapapeles.app /Applications/
+rm -rf ./build
+
+# 4. Abrir la aplicación
+open /Applications/Portapapeles.app
+```
+
+### Opción 2: Ejecutar desde Xcode
+
+1. Clona el repositorio y abre el proyecto:
    ```bash
    git clone https://github.com/fredyvaron/portapapeles-macos.git
    cd portapapeles-macos
-   ```
-2. Abre el proyecto en Xcode:
-   ```bash
    open Portapapeles.xcodeproj
    ```
-3. Selecciona tu Mac como destino de ejecución y presiona `Cmd + R` para compilar y ejecutar.
+2. Selecciona **My Mac** como destino de ejecución y presiona `⌘ + R` para probarla en vivo.
+3. Si quieres conservarla instalada: ve a **Product > Build For > Profiling** (o compila en *Release*), luego abre **Product > Show Build Folder in Finder**, entra a `Products/Release/` y arrastra `Portapapeles.app` hacia tu carpeta **Aplicaciones**.
+
+> **Nota sobre seguridad en macOS (si descargas el `.app` compilado):**  
+> Como la app se distribuye de forma abierta sin firma de pago de Apple Developer, si macOS muestra un aviso al abrirla por primera vez, ve a **Configuración del Sistema > Privacidad y seguridad** y haz clic en **Abrir de todos modos** (o ejecuta `xattr -cr /Applications/Portapapeles.app`).
+
+---
+
+## Configuración inicial tras abrir la app
+
+1. **Ubica el ícono en la barra de menú:** Verás un ícono de portapapeles en la barra superior de macOS (junto al reloj).
+2. **Abre el historial:** Presiona **`⌘ + Shift + V`** desde cualquier aplicación (puedes cambiar este atajo haciendo clic en el ícono de engranaje **⚙️ > Ajustes**).
+3. **Activa el permiso de Accesibilidad (para pegado automático):**
+   - La primera vez que selecciones un elemento para pegar, o desde **Ajustes (⚙️) > Permisos de Accesibilidad > Abrir Ajustes**, habilita **Portapapeles** en *Configuración del Sistema > Privacidad y seguridad > Accesibilidad*.
+4. **Inicio automático (opcional):** En **Ajustes (⚙️)** puedes activar **Abrir al iniciar sesión** para tener tu historial disponible siempre que enciendas tu Mac.
+
+---
+
+## Uso rápido
+
+| Acción | Atajo / Gesto |
+| :--- | :--- |
+| Abrir o cerrar historial | `⌘⇧V` (configurable) |
+| Navegar entre elementos | `↑` / `↓` |
+| Pegar elemento seleccionado | `Enter` o clic |
+| Pegado instantáneo | `⌘1` – `⌘9` |
+| Fijar o previsualizar completo | Íconos `📌` / `👁️` o clic derecho |
+| Pausar historial (Modo incógnito) | Botón **Pausar** en la parte inferior |
 
 ---
 
